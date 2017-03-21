@@ -57,4 +57,4 @@ backbutton.routes([
 ]);
 ```
 
-and it should work. Clicking a link with `href="#about"` will trigger the about route, clicking a link with `href="#"` or `href="#home"` will trigger the home route, clicking a link with `href="#search"` will trigger the search route, and calling `backbutton.navigate('search\/some query')` will change `location.hash` and trigger the searhc route with the query `'some query'`. 
+and it should work. Clicking a link with `href="#about"` will trigger the about route, clicking a link with `href="#"` or `href="#home"` will trigger the home route, clicking a link with `href="#search"` will trigger the search route, and calling `backbutton.navigate('search\/some query')` will change `location.hash` and trigger the search route with the query `'some query'`.
