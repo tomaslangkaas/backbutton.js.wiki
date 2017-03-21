@@ -45,7 +45,7 @@ The regular expression `/^(?:home)?$/` will match the fragments of both `file://
 
 The regular expression `/^about$/` will match the fragment of `file:///spa.html#about`.
 
-The regular expression `/^search(?:\/(*.))$/` will match the fragments of both `file:///spa.html#search` and `file:///spa.html#search/query for something of interest`. The expression will also capture any provided query string, and the router will provide this as an argument to the route handler.
+The regular expression `/^search(?:\/(*.))?$/` will match the fragments of both `file:///spa.html#search` and `file:///spa.html#search/query for something of interest`. The expression will also capture any provided query string, and the router will provide this as an argument to the route handler.
 
 Setting it all up,
   
@@ -53,7 +53,7 @@ Setting it all up,
 backbutton.routes([
   /^(?:home)?$/, routeHandlers.home,
   /^about$/, routeHandlers.about,
-  /^search(?:\/(*.))$/, routeHandlers.search
+  /^search(?:\/(*.))?$/, routeHandlers.search
 ]);
 ```
 
