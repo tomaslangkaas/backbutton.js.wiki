@@ -10,14 +10,16 @@
 
 ## Basics of hash-based routing in single page applications
 
-In a single page application, a single `html` file contains all the application logic, and browser navigation would normally navigate the user away from the application. One way to circumvent this is to use within-document links to control view changes. Changing the view needs to follow these two steps:
+In a single page application, a single `html` file contains all the application logic. Since browser navigation normally would navigate the user away from the application, within-document links (`<a href="#gotosomewhere">`) can be used to trigger navigation within the application. In order to do so, follow these two steps:
 
-1. `location.hash` is changed, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action
-2. application code is notified about the change and changes the view accordingly
+1. Trigger application navigation by setting `location.hash`, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action, then
+2. notify application code about the change and invoke code that handles the corresponding navigation change.
+
+Now, going back in browser history or going to a previously bookmarked navigation state will trigger the corresponding navigation code. 
 
 ## Why use `backbutton.js` instead of other routing libraries?
 
-Several JavaScript frameworks for single page applications contain router functionality. The main advantage of `backbutton.js` is that it is a minimal standalone router with the widest browser coverage, making it practically work in all browsers in use today (including old Internet Explorer versions). Many modern frameworks and router libraries adopt the history API for routing, limiting support only to modern browsers and single page applications served over network. `backbutton.js` is a small addition to any project that wants to widen its browser support.
+Several JavaScript frameworks for single page applications contain router functionality. The main advantage of `backbutton.js` is that it is a minimal standalone router with the widest browser coverage, making it work in all browsers in use today (including old Internet Explorer versions). Many modern frameworks and router libraries adopt the history API for routing, limiting support only to modern browsers and single page applications served over network. `backbutton.js` is a small addition to any project that wants to widen its browser support.
 
 ## Example of `backbutton.js` in use
 
@@ -57,4 +59,4 @@ backbutton.routes([
 ]);
 ```
 
-and it should work. Clicking a link with `href="#about"` will trigger the about route, clicking a link with `href="#"` or `href="#home"` will trigger the home route, clicking a link with `href="#search"` will trigger the search route, and calling `backbutton.navigate('search\/some query')` will change `location.hash` and trigger the search route with the query `'some query'`.
+Now, clicking a link with `href="#about"` will trigger the about route, clicking a link with `href="#"` or `href="#home"` will trigger the home route, clicking a link with `href="#search"` will trigger the search route, and calling `backbutton.navigate('search\/some query')` will change `location.hash` and trigger the search route with the query `'some query'`.
