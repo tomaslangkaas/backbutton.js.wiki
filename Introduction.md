@@ -1,7 +1,5 @@
 ![backbutton.js](http://tomaslangkaas.github.io/backbutton.js/assets/backbutton.svg)
 
-## What is `backbutton.js`?
-
 `backbutton.js` is tiny JavaScript library for enabling bookmarking and navigation buttons&mdash;such as the back button&mdash;in single page applications. The library basically consists of
 
 1. an observer pattern, observing changes to `location.hash`,
