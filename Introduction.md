@@ -1,6 +1,6 @@
 ![backbutton.js](http://tomaslangkaas.github.io/backbutton.js/assets/backbutton.svg)
 
-`backbutton.js` is tiny JavaScript library for enabling bookmarking and navigation buttons&mdash;such as the back button&mdash;in single page applications. The library basically consists of
+`backbutton.js` is a tiny JavaScript library that enables navigation buttons and bookmarking in single page applications. The library basically consists of
 
 1. an observer pattern, observing changes to `location.hash`,
 2. some behind-the-scenes magic that makes sure that changes to `location.hash` are observed and entered in browser history, even in browsers that do not support the `onhashchange` event, and
@@ -8,12 +8,14 @@
 
 ## Basics of hash-based routing in single page applications
 
-In a single page application, a single `html` file contains all the application logic. Since browser navigation normally would navigate the user away from the application, within-document links (`<a href="#gotosomewhere">`) can be used to trigger navigation within the application. In order to do so, follow these two steps:
+In a single page application, a single `html` file contains all the application logic. Since browser navigation normally would navigate the user away from the application, within-document links (`<a href="#gotosomewhere">`) can be used to trigger navigation within the application. In order to trigger navigation in a way that enables browser navigation buttons, follow these two steps when designing navigation within an application:
 
 1. Trigger application navigation by setting `location.hash`, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action, then
-2. notify application code about the change and invoke code that handles the corresponding navigation change.
+2. make sure that application code is notified about the change and invokes code that handles the corresponding navigation change.
 
-Now, going back in browser history or going to a previously bookmarked navigation state will trigger the corresponding navigation code. 
+## Basic `backbutton.js` example
+
+ 
 
 ## Why use `backbutton.js` instead of other routing libraries?
 
