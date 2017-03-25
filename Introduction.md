@@ -74,7 +74,7 @@ After navigating between these two routes, click the back button, or try to book
 
 ## Routing with `backbutton.js` part 3: Parameters
 
-Regular expressions allow for capturing parameters provided in the fragment, as illustrated in the example below. `backbutton.routes()` provides all captured groups as arguments to the route handler function.
+Regular expressions may include capturing groups. This allows for capturing parameters, as illustrated in the example below. Each captured group is provided as an argument to the route handler function.
 
 ```html
 <div>
