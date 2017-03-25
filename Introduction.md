@@ -15,7 +15,7 @@ In a single page application, a single `html` file contains all the application 
 1. Trigger application navigation by setting `location.hash`, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action, then
 2. make sure that application code is notified about the change and invokes code that handles the corresponding navigation change.
 
-## Basic routing, part 1: Hello world!
+## Routing with `backbutton.js` part 1: Hello world!
 
 To demonstrate `backbutton.js` routing, let us start with a simple "Hello world!" example. Create an `html` file and insert the following code in the `<body>` element:
 
@@ -40,7 +40,39 @@ View the file in a browser (no need to fire up a local server, `backbutton.js` a
 
 In this code, we provide `backbutton.routes` with an array of a regular expression and a corresponding route handler. The provided regular expression, `/^$/`, matches empty fragments, which trigger the provided route handler.
 
-## Basic routing, part 2: Parameters
+## Routing with `backbutton.js` part 2: More routes
+
+In this example, we set up two routes, one for the root page, `#`, and one for an about page, `#about`.
+
+```html
+<div>
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+</div>
+<div id="view"></div>
+<script src="backbutton.js"></script>
+<script>
+  function display (message) {
+    document.getElementById('view').innerHTML = message;
+  }
+
+  backbutton.routes([
+    /^$/,
+    function() {
+      display('This is the home page.');
+    },
+
+    /^about$/,
+    function() {
+      display('This is the about page.');
+    }
+  ]);
+</script>
+```
+
+After navigating between these two routes, click the back button, or try to bookmark one of them, to see how `backbutton.js` makes browser navigation work. <a href="http://codepen.io/tomaslangkaas/pen/PpBPWd">This codepen</a> demonstrates the code in action.
+
+## Routing with `backbutton.js` part 3: Parameters
 
 Create an `html` file and insert the following code in the `<body>` element:
 
