@@ -8,14 +8,14 @@
 
 ## Basics of hash-based routing in single page applications
 
-In a single page application, a single `html` file contains all the application logic. Since browser navigation normally would navigate the user away from the application, within-document links (`<a href="#gotosomewhere">`) can be used to trigger navigation within the application. In order to trigger navigation in a way that enables browser navigation buttons, follow these two steps when designing navigation within an application:
+In a single page application, a single `html` file contains all the application logic. Since browser navigation normally would navigate the user away from the application, within-document links (`<a href="#gotosomewhere">`) can be used to trigger navigation within the application. In order to trigger navigation in a way that enables browser navigation buttons, hash-based routing follows these two steps when designing application navigation:
 
 1. Trigger application navigation by setting `location.hash`, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action, then
 2. make sure that application code is notified about the change and invokes code that handles the corresponding navigation change.
 
-## Hello world!
+## Basic routing, part 1: Hello world!
 
-Create an `html` file and insert the following code in the `<body>` element:
+To demonstrate `backbutton.js` routing, let us start with a simple "Hello world!" application. Create an `html` file and insert the following code in the `<body>` element:
 
 ```html
 <div id="view"></div>
@@ -34,9 +34,11 @@ Create an `html` file and insert the following code in the `<body>` element:
 </script>
 ```
 
-See <a href="http://codepen.io/tomaslangkaas/pen/EWpaRe">this codepen</a> to view the code in action.
+<a href="http://codepen.io/tomaslangkaas/pen/EWpaRe">This codepen</a> demonstrates the code in action.
 
-## Demonstrating simple use of `backbutton.js`
+In this code, we provide `backbutton.routes` with an array of a regular expression and a corresponding route handler. The provided regular expression, `/^$/`, matches empty fragments, which trigger the provided route handler.
+
+## Basic routing, part 2: Parameters
 
 Create an `html` file and insert the following code in the `<body>` element:
 
