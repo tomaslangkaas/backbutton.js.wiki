@@ -36,7 +36,7 @@ To demonstrate `backbutton.js` routing, let us start with a simple "Hello world!
 </script>
 ```
 
-<a href="http://codepen.io/tomaslangkaas/pen/EWpaRe">This codepen</a> demonstrates the code in action.
+View the file in a browser (no need to fire up a local server, `backbutton.js` also works for local files), or go to <a href="http://codepen.io/tomaslangkaas/pen/EWpaRe">this codepen</a> to see the code in action.
 
 In this code, we provide `backbutton.routes` with an array of a regular expression and a corresponding route handler. The provided regular expression, `/^$/`, matches empty fragments, which trigger the provided route handler.
 
