@@ -13,6 +13,29 @@ In a single page application, a single `html` file contains all the application 
 1. Trigger application navigation by setting `location.hash`, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action, then
 2. make sure that application code is notified about the change and invokes code that handles the corresponding navigation change.
 
+## Hello world!
+
+Create an `html` file and insert the following code in the `<body>` element:
+
+```html
+<div id="view"></div>
+<script src="backbutton.js"></script>
+<script>
+  function display(message) {
+    document.getElementById('view').innerHTML = message;
+  }
+
+  backbutton.routes([
+    /^$/,
+    function() {
+      display('Hello world!');
+    }
+  ]);
+</script>
+```
+
+See <a href="http://codepen.io/tomaslangkaas/pen/EWpaRe">this codepen</a> to view the code in action.
+
 ## Demonstrating simple use of `backbutton.js`
 
 Create an `html` file and insert the following code in the `<body>` element:
