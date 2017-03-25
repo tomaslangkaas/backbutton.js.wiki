@@ -17,7 +17,7 @@ In a single page application, a single `html` file contains all the application 
 
 ## Basic routing, part 1: Hello world!
 
-To demonstrate `backbutton.js` routing, let us start with a simple "Hello world!" application. Create an `html` file and insert the following code in the `<body>` element:
+To demonstrate `backbutton.js` routing, let us start with a simple "Hello world!" example. Create an `html` file and insert the following code in the `<body>` element:
 
 ```html
 <div id="view"></div>
