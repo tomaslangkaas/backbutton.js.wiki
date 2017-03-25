@@ -6,6 +6,8 @@
 2. some behind-the-scenes magic that makes sure that changes to `location.hash` are observed and entered in browser history, even in browsers that do not support the `onhashchange` event, and
 3. a regular expression-based router.
 
+`backbutton.js` was built to work basically everywhere, including old ECMAScript 3 (ES3) browsers. Thus, all code examples are ES3 compliant. 
+
 ## Basics of hash-based routing in single page applications
 
 In a single page application, a single `html` file contains all the application logic. Since browser navigation normally would navigate the user away from the application, within-document links (`<a href="#gotosomewhere">`) can be used to trigger navigation within the application. In order to trigger navigation in a way that enables browser navigation buttons, hash-based routing follows these two steps when designing application navigation:
