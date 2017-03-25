@@ -6,7 +6,7 @@
 2. some behind-the-scenes magic that makes sure that changes to `location.hash` are observed and entered in browser history, even in browsers that do not support the `onhashchange` event, and
 3. a regular expression-based router.
 
-`backbutton.js` was built to work basically everywhere, including old ECMAScript 3 (ES3) browsers. Thus, all code examples are ES3 compliant. 
+`backbutton.js` was built to work basically everywhere, including old ECMAScript 3 (ES3) browsers. Thus, all code examples are ES3 compliant&mdash;they even work in Internet Explorer 6. 
 
 ## Basics of hash-based routing in single page applications
 
