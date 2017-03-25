@@ -74,7 +74,7 @@ After navigating between these two routes, click the back button, or try to book
 
 ## Routing with `backbutton.js` part 3: Parameters
 
-Create an `html` file and insert the following code in the `<body>` element:
+Regular expressions allow for capturing parameters provided in the fragment, as illustrated in the example below. `backbutton.routes()` provides all captured groups as arguments to the route handler function.
 
 ```html
 <div>
@@ -89,8 +89,8 @@ Create an `html` file and insert the following code in the `<body>` element:
   }
 
   backbutton.routes([
-    /^page(\d)$/, //regular expression for the page route
-    function (pageNumber) { //page route handler
+    /^page(\d)$/,
+    function(pageNumber) {
       display('This is page number ' + pageNumber);
     }
   ]);
