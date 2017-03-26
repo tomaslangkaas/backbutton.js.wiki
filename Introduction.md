@@ -15,7 +15,9 @@ In a single page application, a single `html` file contains all the application 
 1. Trigger application navigation by setting `location.hash`, either by a `#` link or by code that directly sets `location.hash`, making sure that the browser records the action, then
 2. make sure that application code is notified about the change and invokes code that handles the corresponding navigation change.
 
-## Routing with `backbutton.js` part 1: Hello world!
+## Routing with `backbutton.js`
+
+### Example 1: Hello world!
 
 To demonstrate `backbutton.js` routing, let us start with a simple "Hello world!" example. Create an `html` file and insert the following code in the `<body>` element:
 
@@ -40,7 +42,7 @@ View the file in a browser (no need to fire up a local server, `backbutton.js` a
 
 In this code, we provide `backbutton.routes` with an array of a regular expression and a corresponding route handler. The provided regular expression, `/^$/`, matches empty fragments, which trigger the provided route handler.
 
-## Routing with `backbutton.js` part 2: More routes
+### Example 2: More routes
 
 In this example, we set up two routes, one for the root page, `#`, and one for an about page, `#about`.
 
@@ -72,7 +74,7 @@ In this example, we set up two routes, one for the root page, `#`, and one for a
 
 After navigating between these two routes, click the back button, or try to bookmark one of them, to see how `backbutton.js` makes browser navigation work. <a href="http://codepen.io/tomaslangkaas/pen/PpBPWd">This codepen</a> demonstrates the code in action.
 
-## Routing with `backbutton.js` part 3: Parameters
+### Example 3: Parameters
 
 Regular expressions may include capturing groups. This allows for capturing parameters, as illustrated in the example below. Each captured group is provided as an argument to the route handler function.
 
