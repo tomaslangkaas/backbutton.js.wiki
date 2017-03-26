@@ -99,6 +99,11 @@ Regular expressions may include capturing groups. This allows for capturing para
 </script>
 ```
 
+### Example X: Fallback handler
+### Example X: Order matters
+### Example X: Dynamic routing
+### Example X: ``
+
 ## Why use `backbutton.js` instead of other routing libraries?
 
 Several JavaScript frameworks for single page applications contain router functionality. The main advantage of `backbutton.js` is that it is a minimal standalone router with the widest browser coverage, making it work in all browsers in use today (including old Internet Explorer versions). Many modern frameworks and router libraries adopt the history API for routing, limiting support only to modern browsers and single page applications served over network. `backbutton.js` is a small addition to any project that wants to widen its browser support.
