@@ -99,7 +99,48 @@ Regular expressions may include capturing groups. This allows for capturing para
 </script>
 ```
 
-### Example X: Fallback handler
+### Example 4: Fallback handler
+
+The first argument to `backbutton.routes` is an array of regular expressions and route handlers. The routing algorithm follows a simple logic, it loops through the array until the first regular expression that match, then invokes the corresponding route handler. If there is no match, nothing happens, unless a fallback handler is provided. `backbutton.routes` accepts a second argument, an options object. A fallback handler can be assigned to `options['404']` as illustrated below.
+
+```html
+<div>
+  <a href="#">Home page</a>
+  <a href="#about">About page</a>
+  <a href="#underConstruction">To be constructed page</a>
+</div>
+<div id="view"></div>
+<script src="backbutton.js"></script>
+<script>
+  function display(message) {
+    document.getElementById('view').innerHTML = message;
+  }
+
+  function sanitize(html) {
+    return html.replace(/[\"\/\\<>&\']/g, function(m) {
+      return '&#' + m.charCodeAt(0) + ';'
+    });
+  }
+
+  backbutton.routes([
+    /^$/,
+    function() {
+      display('This is the home page.');
+    },
+
+    /^about$/,
+    function() {
+      display('This is the about page.');
+    }
+  ],
+  {
+    404: function(fragment){
+      display('The page <em>' + sanitize(fragment) + '</em> could not be found.');
+    }
+  });
+</script>
+```
+ 
 ### Example X: Order matters
 ### Example X: Dynamic routing
 ### Example X: ``
@@ -107,43 +148,3 @@ Regular expressions may include capturing groups. This allows for capturing para
 ## Why use `backbutton.js` instead of other routing libraries?
 
 Several JavaScript frameworks for single page applications contain router functionality. The main advantage of `backbutton.js` is that it is a minimal standalone router with the widest browser coverage, making it work in all browsers in use today (including old Internet Explorer versions). Many modern frameworks and router libraries adopt the history API for routing, limiting support only to modern browsers and single page applications served over network. `backbutton.js` is a small addition to any project that wants to widen its browser support.
-
-## Example of `backbutton.js` in use
-
-Consider a single page application with three views, (1) a home page, `#home`, (2) an about page, `#about`, and (3) a search page, `#search`. Initially, the application is accessed from a file, `file:///spa.html`.
-
-We would want both `file:///spa.html` and `file:///spa.html#home` to route to the home page.
-
-We would want `file:///spa.html#about` to route to the about page.
-
-We would want `file:///spa.html#search` to route to the search page, but also allow query strings to be included, such as `file:///spa.html#search/query for something of interest`.
-
-We start with three functions to handle the routes:
-
-```javascript
-var routeHandlers = {
-  home: function(){/* ... */}, //displays the home page
-  about: function(){/* ... */}, //displays the about page
-  search: function(queryString){/* ... */}, //displays the search page
-}
-```
-
-Then, we need to provide the `backbutton.js` router with regular expressions that correspond to each route.
-
-The regular expression `/^(?:home)?$/` will match the fragments of both `file:///spa.html` and `file:///spa.html#home`.
-
-The regular expression `/^about$/` will match the fragment of `file:///spa.html#about`.
-
-The regular expression `/^search(?:\/(*.))?$/` will match the fragments of both `file:///spa.html#search` and `file:///spa.html#search/query for something of interest`. The expression will also capture any provided query string, and the router will provide this as an argument to the route handler.
-
-Setting it all up,
-  
-```javascript
-backbutton.routes([
-  /^(?:home)?$/, routeHandlers.home,
-  /^about$/, routeHandlers.about,
-  /^search(?:\/(*.))?$/, routeHandlers.search
-]);
-```
-
-Now, clicking a link with `href="#about"` will trigger the about route, clicking a link with `href="#"` or `href="#home"` will trigger the home route, clicking a link with `href="#search"` will trigger the search route, and calling `backbutton.navigate('search\/some query')` will change `location.hash` and trigger the search route with the query `'some query'`.
